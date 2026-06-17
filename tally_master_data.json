@@ -1,0 +1,426 @@
+{
+  "TallyMasterData": {
+    "CompanyName": "##SVCurrentCompany",
+    "ExportDate": "",
+    "ExportType": "Master",
+
+    "UnitsOfMeasure": [
+      {
+        "Unit_Name": "Nos",
+        "Formal_Name": "Numbers",
+        "Is_Simple_Unit": "Yes"
+      },
+      {
+        "Unit_Name": "Kg",
+        "Formal_Name": "Kilograms",
+        "Is_Simple_Unit": "Yes"
+      },
+      {
+        "Unit_Name": "Ltr",
+        "Formal_Name": "Litres",
+        "Is_Simple_Unit": "Yes"
+      },
+      {
+        "Unit_Name": "Pcs",
+        "Formal_Name": "Pieces",
+        "Is_Simple_Unit": "Yes"
+      },
+      {
+        "Unit_Name": "Mtr",
+        "Formal_Name": "Metres",
+        "Is_Simple_Unit": "Yes"
+      },
+      {
+        "Unit_Name": "Box",
+        "Formal_Name": "Box",
+        "Is_Simple_Unit": "Yes"
+      }
+    ],
+
+    "StockGroups": [
+      {
+        "Category_Name": "Electronics",
+        "Parent_Category": "Primary",
+        "Is_Addable": "Yes"
+      },
+      {
+        "Category_Name": "Grocery",
+        "Parent_Category": "Primary",
+        "Is_Addable": "Yes"
+      },
+      {
+        "Category_Name": "Clothing",
+        "Parent_Category": "Primary",
+        "Is_Addable": "Yes"
+      },
+      {
+        "Category_Name": "Beverages",
+        "Parent_Category": "Grocery",
+        "Is_Addable": "Yes"
+      },
+      {
+        "Category_Name": "Snacks",
+        "Parent_Category": "Grocery",
+        "Is_Addable": "Yes"
+      }
+    ],
+
+    "StockItems": [
+      {
+        "Item_Name": "Samsung TV 43 inch",
+        "Category": "Electronics",
+        "Unit": "Nos",
+        "HSN_Code": "85287200",
+        "Tax_Rate": "18",
+        "Cost_Price": "22000.00",
+        "Selling_Price": "28000.00",
+        "Opening_Stock": "10",
+        "Opening_Value": "220000.00"
+      },
+      {
+        "Item_Name": "Basmati Rice 1Kg",
+        "Category": "Grocery",
+        "Unit": "Kg",
+        "HSN_Code": "10063020",
+        "Tax_Rate": "5",
+        "Cost_Price": "80.00",
+        "Selling_Price": "110.00",
+        "Opening_Stock": "200",
+        "Opening_Value": "16000.00"
+      },
+      {
+        "Item_Name": "Cotton T-Shirt",
+        "Category": "Clothing",
+        "Unit": "Pcs",
+        "HSN_Code": "61091000",
+        "Tax_Rate": "12",
+        "Cost_Price": "250.00",
+        "Selling_Price": "499.00",
+        "Opening_Stock": "150",
+        "Opening_Value": "37500.00"
+      },
+      {
+        "Item_Name": "Mineral Water 1Ltr",
+        "Category": "Beverages",
+        "Unit": "Ltr",
+        "HSN_Code": "22011010",
+        "Tax_Rate": "0",
+        "Cost_Price": "12.00",
+        "Selling_Price": "20.00",
+        "Opening_Stock": "500",
+        "Opening_Value": "6000.00"
+      },
+      {
+        "Item_Name": "Potato Chips 50g",
+        "Category": "Snacks",
+        "Unit": "Pcs",
+        "HSN_Code": "20052000",
+        "Tax_Rate": "12",
+        "Cost_Price": "18.00",
+        "Selling_Price": "30.00",
+        "Opening_Stock": "300",
+        "Opening_Value": "5400.00"
+      }
+    ],
+
+    "CustomerLedgers": [
+      {
+        "Customer_Name": "Ramesh Traders",
+        "Mobile": "9876543210",
+        "Email": "ramesh@example.com",
+        "Address": "12 MG Road",
+        "City": "Bengaluru",
+        "State": "Karnataka",
+        "Pincode": "560001",
+        "Country": "India",
+        "GSTIN": "29AABCT1332L1ZV",
+        "PAN": "AABCT1332L",
+        "Opening_Balance": "15000.00",
+        "Balance_Type": "Dr",
+        "Ledger_Group": "Sundry Debtors"
+      },
+      {
+        "Customer_Name": "Suresh Kumar",
+        "Mobile": "9823456789",
+        "Email": "suresh@example.com",
+        "Address": "45 Anna Salai",
+        "City": "Chennai",
+        "State": "Tamil Nadu",
+        "Pincode": "600002",
+        "Country": "India",
+        "GSTIN": "",
+        "PAN": "BKRPS1234D",
+        "Opening_Balance": "0.00",
+        "Balance_Type": "Dr",
+        "Ledger_Group": "Sundry Debtors"
+      },
+      {
+        "Customer_Name": "Walk-in Customer",
+        "Mobile": "",
+        "Email": "",
+        "Address": "",
+        "City": "",
+        "State": "",
+        "Pincode": "",
+        "Country": "India",
+        "GSTIN": "",
+        "PAN": "",
+        "Opening_Balance": "0.00",
+        "Balance_Type": "Dr",
+        "Ledger_Group": "Sundry Debtors"
+      }
+    ],
+
+    "SupplierLedgers": [
+      {
+        "Supplier_Name": "ABC Wholesale Pvt Ltd",
+        "Mobile": "9112233445",
+        "Email": "abc@wholesale.com",
+        "Address": "78 Industrial Area",
+        "City": "Mumbai",
+        "State": "Maharashtra",
+        "Pincode": "400001",
+        "Country": "India",
+        "GSTIN": "27AAACR5055K1ZS",
+        "PAN": "AAACR5055K",
+        "Opening_Balance": "50000.00",
+        "Balance_Type": "Cr",
+        "Ledger_Group": "Sundry Creditors"
+      },
+      {
+        "Supplier_Name": "XYZ Distributors",
+        "Mobile": "9334455667",
+        "Email": "xyz@distributors.com",
+        "Address": "22 Phase 2 MIDC",
+        "City": "Pune",
+        "State": "Maharashtra",
+        "Pincode": "411018",
+        "Country": "India",
+        "GSTIN": "27AABCX4321M1ZT",
+        "PAN": "AABCX4321M",
+        "Opening_Balance": "25000.00",
+        "Balance_Type": "Cr",
+        "Ledger_Group": "Sundry Creditors"
+      }
+    ],
+
+    "TaxLedgers": [
+      {
+        "Ledger_Name": "Output CGST 0%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "Central Tax",
+        "Sub_Tax_Type": "CGST",
+        "Rate": "0"
+      },
+      {
+        "Ledger_Name": "Output SGST 0%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "State Tax",
+        "Sub_Tax_Type": "SGST",
+        "Rate": "0"
+      },
+      {
+        "Ledger_Name": "Output CGST 5%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "Central Tax",
+        "Sub_Tax_Type": "CGST",
+        "Rate": "5"
+      },
+      {
+        "Ledger_Name": "Output SGST 5%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "State Tax",
+        "Sub_Tax_Type": "SGST",
+        "Rate": "5"
+      },
+      {
+        "Ledger_Name": "Output CGST 12%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "Central Tax",
+        "Sub_Tax_Type": "CGST",
+        "Rate": "12"
+      },
+      {
+        "Ledger_Name": "Output SGST 12%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "State Tax",
+        "Sub_Tax_Type": "SGST",
+        "Rate": "12"
+      },
+      {
+        "Ledger_Name": "Output CGST 18%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "Central Tax",
+        "Sub_Tax_Type": "CGST",
+        "Rate": "18"
+      },
+      {
+        "Ledger_Name": "Output SGST 18%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "State Tax",
+        "Sub_Tax_Type": "SGST",
+        "Rate": "18"
+      },
+      {
+        "Ledger_Name": "Output CGST 28%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "Central Tax",
+        "Sub_Tax_Type": "CGST",
+        "Rate": "28"
+      },
+      {
+        "Ledger_Name": "Output SGST 28%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "State Tax",
+        "Sub_Tax_Type": "SGST",
+        "Rate": "28"
+      },
+      {
+        "Ledger_Name": "Output IGST 5%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "Integrated Tax",
+        "Sub_Tax_Type": "IGST",
+        "Rate": "5"
+      },
+      {
+        "Ledger_Name": "Output IGST 12%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "Integrated Tax",
+        "Sub_Tax_Type": "IGST",
+        "Rate": "12"
+      },
+      {
+        "Ledger_Name": "Output IGST 18%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "Integrated Tax",
+        "Sub_Tax_Type": "IGST",
+        "Rate": "18"
+      },
+      {
+        "Ledger_Name": "Output IGST 28%",
+        "Group": "Duties & Taxes",
+        "Tax_Type": "GST",
+        "GST_Type": "Integrated Tax",
+        "Sub_Tax_Type": "IGST",
+        "Rate": "28"
+      }
+    ],
+
+    "SalesLedgers": [
+      {
+        "Ledger_Name": "Sales Exempt",
+        "Group": "Sales Accounts",
+        "GST_Rate": "0"
+      },
+      {
+        "Ledger_Name": "Sales 5% GST",
+        "Group": "Sales Accounts",
+        "GST_Rate": "5"
+      },
+      {
+        "Ledger_Name": "Sales 12% GST",
+        "Group": "Sales Accounts",
+        "GST_Rate": "12"
+      },
+      {
+        "Ledger_Name": "Sales 18% GST",
+        "Group": "Sales Accounts",
+        "GST_Rate": "18"
+      },
+      {
+        "Ledger_Name": "Sales 28% GST",
+        "Group": "Sales Accounts",
+        "GST_Rate": "28"
+      },
+      {
+        "Ledger_Name": "Sales Return",
+        "Group": "Sales Accounts",
+        "GST_Rate": ""
+      }
+    ],
+
+    "PurchaseLedgers": [
+      {
+        "Ledger_Name": "Purchase",
+        "Group": "Purchase Accounts",
+        "GST_Rate": ""
+      },
+      {
+        "Ledger_Name": "Purchase Return",
+        "Group": "Purchase Accounts",
+        "GST_Rate": ""
+      }
+    ],
+
+    "PaymentModeLedgers": [
+      {
+        "Name": "Cash",
+        "Group": "Cash-in-Hand",
+        "Bank_Name": "",
+        "Account_Number": ""
+      },
+      {
+        "Name": "Card",
+        "Group": "Bank Accounts",
+        "Bank_Name": "HDFC Bank",
+        "Account_Number": "XXXXXXXX1234"
+      },
+      {
+        "Name": "UPI",
+        "Group": "Bank Accounts",
+        "Bank_Name": "UPI Collection Account",
+        "Account_Number": ""
+      },
+      {
+        "Name": "Wallet",
+        "Group": "Bank Accounts",
+        "Bank_Name": "Paytm / PhonePe",
+        "Account_Number": ""
+      },
+      {
+        "Name": "Store Credit",
+        "Group": "Current Liabilities",
+        "Bank_Name": "",
+        "Account_Number": ""
+      },
+      {
+        "Name": "Cheque",
+        "Group": "Bank Accounts",
+        "Bank_Name": "SBI Bank",
+        "Account_Number": "XXXXXXXX5678"
+      }
+    ],
+
+    "ExpenseLedgers": [
+      {
+        "Ledger_Name": "Discount Allowed",
+        "Group": "Indirect Expenses"
+      },
+      {
+        "Ledger_Name": "Round Off",
+        "Group": "Indirect Expenses"
+      },
+      {
+        "Ledger_Name": "Packing Charges",
+        "Group": "Indirect Expenses"
+      },
+      {
+        "Ledger_Name": "Delivery Charges",
+        "Group": "Indirect Expenses"
+      }
+    ]
+  }
+}
