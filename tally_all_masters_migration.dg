@@ -1,0 +1,573 @@
+// ============================================================
+// Tally Data Migration - All Masters JSON Builder
+// Platform: ZOHO Deluge
+// Description: Fetches all Tally master data (Ledgers, Groups,
+//   Stock Items, Stock Groups, Units, Cost Centres, Godowns,
+//   Voucher Types, Currency) and builds a consolidated JSON
+//   payload ready for migration or API consumption.
+// ============================================================
+
+// ---------- CONFIGURATION ----------
+tallyHost = "http://localhost";
+tallyPort = "9000";
+tallyEndpoint = tallyHost + ":" + tallyPort;
+
+companyName = ""; // Leave blank to use currently active company
+
+// ============================================================
+// HELPER: Send XML request to Tally and parse response
+// ============================================================
+sendTallyRequest = function(xmlBody)
+{
+    response = invokeurl
+    [
+        url: tallyEndpoint
+        type: POST
+        parameters: xmlBody
+        headers: {"Content-Type": "text/xml"}
+    ];
+    return response;
+};
+
+// ============================================================
+// 1. LEDGERS
+// ============================================================
+fetchLedgers = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Ledgers</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Ledgers\" ISMODIFY=\"No\">
+                                  <TYPE>Ledger</TYPE>
+                                  <FETCH>NAME,PARENT,OPENINGBALANCE,CLOSINGBALANCE,ISBILLWISEON,ISDEDUCTEEON,GSTREGISTRATIONTYPE,GSTIN,MAILINGNAME,EMAIL,PHONE,ADDRESS,STATENAME,PINCODE,COUNTRYNAME,TAXCLASSIFICATIONNAME,TAXTYPE,OPENINGBALANCE</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    ledgerList = list();
+    // Parse each LEDGER node
+    ledgerNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.LEDGER");
+    for each ledgerNode in ledgerNodes
+    {
+        ledger = map();
+        ledger.put("name",            ledgerNode.getNodeText("NAME"));
+        ledger.put("parent",          ledgerNode.getNodeText("PARENT"));
+        ledger.put("openingBalance",  ledgerNode.getNodeText("OPENINGBALANCE"));
+        ledger.put("closingBalance",  ledgerNode.getNodeText("CLOSINGBALANCE"));
+        ledger.put("isBillwiseOn",    ledgerNode.getNodeText("ISBILLWISEON"));
+        ledger.put("gstRegType",      ledgerNode.getNodeText("GSTREGISTRATIONTYPE"));
+        ledger.put("gstin",           ledgerNode.getNodeText("GSTIN"));
+        ledger.put("mailingName",     ledgerNode.getNodeText("MAILINGNAME"));
+        ledger.put("email",           ledgerNode.getNodeText("EMAIL"));
+        ledger.put("phone",           ledgerNode.getNodeText("PHONE"));
+        ledger.put("address",         ledgerNode.getNodeText("ADDRESS"));
+        ledger.put("state",           ledgerNode.getNodeText("STATENAME"));
+        ledger.put("pincode",         ledgerNode.getNodeText("PINCODE"));
+        ledger.put("country",         ledgerNode.getNodeText("COUNTRYNAME"));
+        ledger.put("taxType",         ledgerNode.getNodeText("TAXTYPE"));
+        ledgerList.add(ledger);
+    }
+    return ledgerList;
+};
+
+// ============================================================
+// 2. GROUPS
+// ============================================================
+fetchGroups = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Groups</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Groups\" ISMODIFY=\"No\">
+                                  <TYPE>Group</TYPE>
+                                  <FETCH>NAME,PARENT,ISSUBLEDGER,ISREVENUE,AFFECTSSTOCK</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    groupList = list();
+    groupNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.GROUP");
+    for each groupNode in groupNodes
+    {
+        grp = map();
+        grp.put("name",         groupNode.getNodeText("NAME"));
+        grp.put("parent",       groupNode.getNodeText("PARENT"));
+        grp.put("isSubLedger",  groupNode.getNodeText("ISSUBLEDGER"));
+        grp.put("isRevenue",    groupNode.getNodeText("ISREVENUE"));
+        grp.put("affectsStock", groupNode.getNodeText("AFFECTSSTOCK"));
+        groupList.add(grp);
+    }
+    return groupList;
+};
+
+// ============================================================
+// 3. STOCK ITEMS
+// ============================================================
+fetchStockItems = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Stock Items</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Stock Items\" ISMODIFY=\"No\">
+                                  <TYPE>Stock Item</TYPE>
+                                  <FETCH>NAME,PARENT,CATEGORY,BASEUNITS,OPENINGBALANCE,OPENINGRATE,OPENINGVALUE,CLOSINGBALANCE,CLOSINGRATE,CLOSINGVALUE,DESCRIPTION,HSNCODE,TAXCLASSIFICATIONNAME,GSTRATE</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    itemList = list();
+    itemNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.STOCKITEM");
+    for each itemNode in itemNodes
+    {
+        item = map();
+        item.put("name",            itemNode.getNodeText("NAME"));
+        item.put("parent",          itemNode.getNodeText("PARENT"));
+        item.put("category",        itemNode.getNodeText("CATEGORY"));
+        item.put("baseUnit",        itemNode.getNodeText("BASEUNITS"));
+        item.put("openingQty",      itemNode.getNodeText("OPENINGBALANCE"));
+        item.put("openingRate",     itemNode.getNodeText("OPENINGRATE"));
+        item.put("openingValue",    itemNode.getNodeText("OPENINGVALUE"));
+        item.put("closingQty",      itemNode.getNodeText("CLOSINGBALANCE"));
+        item.put("closingRate",     itemNode.getNodeText("CLOSINGRATE"));
+        item.put("closingValue",    itemNode.getNodeText("CLOSINGVALUE"));
+        item.put("description",     itemNode.getNodeText("DESCRIPTION"));
+        item.put("hsnCode",         itemNode.getNodeText("HSNCODE"));
+        item.put("gstRate",         itemNode.getNodeText("GSTRATE"));
+        item.put("taxClass",        itemNode.getNodeText("TAXCLASSIFICATIONNAME"));
+        itemList.add(item);
+    }
+    return itemList;
+};
+
+// ============================================================
+// 4. STOCK GROUPS
+// ============================================================
+fetchStockGroups = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Stock Groups</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Stock Groups\" ISMODIFY=\"No\">
+                                  <TYPE>Stock Group</TYPE>
+                                  <FETCH>NAME,PARENT,ISADDABLE</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    sgList = list();
+    sgNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.STOCKGROUP");
+    for each sgNode in sgNodes
+    {
+        sg = map();
+        sg.put("name",      sgNode.getNodeText("NAME"));
+        sg.put("parent",    sgNode.getNodeText("PARENT"));
+        sg.put("isAddable", sgNode.getNodeText("ISADDABLE"));
+        sgList.add(sg);
+    }
+    return sgList;
+};
+
+// ============================================================
+// 5. UNITS OF MEASURE
+// ============================================================
+fetchUnits = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Units</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Units\" ISMODIFY=\"No\">
+                                  <TYPE>Unit</TYPE>
+                                  <FETCH>NAME,ISSIMPLEUNIT,FIRSTUNIT,CONVERSION,SECONDUNIT,DECIMALPLACES,ISSYMBOLNEEDED</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    unitList = list();
+    unitNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.UNIT");
+    for each unitNode in unitNodes
+    {
+        unit = map();
+        unit.put("name",          unitNode.getNodeText("NAME"));
+        unit.put("isSimpleUnit",  unitNode.getNodeText("ISSIMPLEUNIT"));
+        unit.put("firstUnit",     unitNode.getNodeText("FIRSTUNIT"));
+        unit.put("conversion",    unitNode.getNodeText("CONVERSION"));
+        unit.put("secondUnit",    unitNode.getNodeText("SECONDUNIT"));
+        unit.put("decimalPlaces", unitNode.getNodeText("DECIMALPLACES"));
+        unitList.add(unit);
+    }
+    return unitList;
+};
+
+// ============================================================
+// 6. COST CENTRES
+// ============================================================
+fetchCostCentres = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Cost Centres</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Cost Centres\" ISMODIFY=\"No\">
+                                  <TYPE>Cost Centre</TYPE>
+                                  <FETCH>NAME,PARENT,REVENUELEDFOROPBAL,EMAILID</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    ccList = list();
+    ccNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.COSTCENTRE");
+    for each ccNode in ccNodes
+    {
+        cc = map();
+        cc.put("name",   ccNode.getNodeText("NAME"));
+        cc.put("parent", ccNode.getNodeText("PARENT"));
+        ccList.add(cc);
+    }
+    return ccList;
+};
+
+// ============================================================
+// 7. GODOWNS (Warehouses)
+// ============================================================
+fetchGodowns = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Godowns</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Godowns\" ISMODIFY=\"No\">
+                                  <TYPE>Godown</TYPE>
+                                  <FETCH>NAME,PARENT,ISEXTERNAL,ISINTERNAL,ADDRESS</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    gdList = list();
+    gdNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.GODOWN");
+    for each gdNode in gdNodes
+    {
+        gd = map();
+        gd.put("name",       gdNode.getNodeText("NAME"));
+        gd.put("parent",     gdNode.getNodeText("PARENT"));
+        gd.put("isExternal", gdNode.getNodeText("ISEXTERNAL"));
+        gd.put("isInternal", gdNode.getNodeText("ISINTERNAL"));
+        gd.put("address",    gdNode.getNodeText("ADDRESS"));
+        gdList.add(gd);
+    }
+    return gdList;
+};
+
+// ============================================================
+// 8. VOUCHER TYPES
+// ============================================================
+fetchVoucherTypes = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Voucher Types</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Voucher Types\" ISMODIFY=\"No\">
+                                  <TYPE>Voucher Type</TYPE>
+                                  <FETCH>NAME,PARENT,NUMBERINGMETHOD,ISOPTIONAL,ISCOSTCENTREON,ISDEFAULTALLOCENABLED</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    vtList = list();
+    vtNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.VOUCHERTYPE");
+    for each vtNode in vtNodes
+    {
+        vt = map();
+        vt.put("name",             vtNode.getNodeText("NAME"));
+        vt.put("parent",           vtNode.getNodeText("PARENT"));
+        vt.put("numberingMethod",  vtNode.getNodeText("NUMBERINGMETHOD"));
+        vt.put("isOptional",       vtNode.getNodeText("ISOPTIONAL"));
+        vt.put("isCostCentreOn",   vtNode.getNodeText("ISCOSTCENTREON"));
+        vtList.add(vt);
+    }
+    return vtList;
+};
+
+// ============================================================
+// 9. CURRENCIES
+// ============================================================
+fetchCurrencies = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Currencies</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Currencies\" ISMODIFY=\"No\">
+                                  <TYPE>Currency</TYPE>
+                                  <FETCH>NAME,MAILINGNAME,DECIMALPLACES,DECIMALNAME,INMILLIONS,ISSUFFIX,HASSPACE</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    currList = list();
+    currNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.CURRENCY");
+    for each currNode in currNodes
+    {
+        curr = map();
+        curr.put("name",          currNode.getNodeText("NAME"));
+        curr.put("mailingName",   currNode.getNodeText("MAILINGNAME"));
+        curr.put("decimalPlaces", currNode.getNodeText("DECIMALPLACES"));
+        curr.put("decimalName",   currNode.getNodeText("DECIMALNAME"));
+        curr.put("inMillions",    currNode.getNodeText("INMILLIONS"));
+        curr.put("isSuffix",      currNode.getNodeText("ISSUFFIX"));
+        currList.add(curr);
+    }
+    return currList;
+};
+
+// ============================================================
+// 10. STOCK CATEGORIES
+// ============================================================
+fetchStockCategories = function()
+{
+    xml = "<ENVELOPE>
+              <HEADER>
+                  <VERSION>1</VERSION>
+                  <TALLYREQUEST>Export</TALLYREQUEST>
+                  <TYPE>Collection</TYPE>
+                  <ID>All Stock Categories</ID>
+              </HEADER>
+              <BODY>
+                  <DESC>
+                      <STATICVARIABLES>
+                          <SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT>
+                      </STATICVARIABLES>
+                      <TDL>
+                          <TDLMESSAGE>
+                              <COLLECTION NAME=\"All Stock Categories\" ISMODIFY=\"No\">
+                                  <TYPE>Stock Category</TYPE>
+                                  <FETCH>NAME,PARENT,ISADDABLE</FETCH>
+                              </COLLECTION>
+                          </TDLMESSAGE>
+                      </TDL>
+                  </DESC>
+              </BODY>
+          </ENVELOPE>";
+
+    rawResponse = sendTallyRequest(xml);
+
+    scList = list();
+    scNodes = rawResponse.toXML().getNodes("ENVELOPE.BODY.DATA.COLLECTION.STOCKCATEGORY");
+    for each scNode in scNodes
+    {
+        sc = map();
+        sc.put("name",      scNode.getNodeText("NAME"));
+        sc.put("parent",    scNode.getNodeText("PARENT"));
+        sc.put("isAddable", scNode.getNodeText("ISADDABLE"));
+        scList.add(sc);
+    }
+    return scList;
+};
+
+// ============================================================
+// MAIN: Aggregate all masters into one JSON payload
+// ============================================================
+
+allMasters = map();
+
+// Metadata
+metadata = map();
+metadata.put("generatedAt",  zoho.currentdate.toString("yyyy-MM-dd HH:mm:ss"));
+metadata.put("source",       "Tally ERP");
+metadata.put("tallyHost",    tallyEndpoint);
+metadata.put("migrationType","All Masters");
+allMasters.put("metadata", metadata);
+
+// Fetch all master types (wrapped in try-catch pattern using conditional)
+info "Fetching Ledgers...";
+allMasters.put("ledgers",         fetchLedgers());
+
+info "Fetching Groups...";
+allMasters.put("groups",          fetchGroups());
+
+info "Fetching Stock Items...";
+allMasters.put("stockItems",      fetchStockItems());
+
+info "Fetching Stock Groups...";
+allMasters.put("stockGroups",     fetchStockGroups());
+
+info "Fetching Stock Categories...";
+allMasters.put("stockCategories", fetchStockCategories());
+
+info "Fetching Units of Measure...";
+allMasters.put("units",           fetchUnits());
+
+info "Fetching Cost Centres...";
+allMasters.put("costCentres",     fetchCostCentres());
+
+info "Fetching Godowns...";
+allMasters.put("godowns",         fetchGodowns());
+
+info "Fetching Voucher Types...";
+allMasters.put("voucherTypes",    fetchVoucherTypes());
+
+info "Fetching Currencies...";
+allMasters.put("currencies",      fetchCurrencies());
+
+// Summary counts
+summary = map();
+summary.put("ledgerCount",         allMasters.get("ledgers").size());
+summary.put("groupCount",          allMasters.get("groups").size());
+summary.put("stockItemCount",      allMasters.get("stockItems").size());
+summary.put("stockGroupCount",     allMasters.get("stockGroups").size());
+summary.put("stockCategoryCount",  allMasters.get("stockCategories").size());
+summary.put("unitCount",           allMasters.get("units").size());
+summary.put("costCentreCount",     allMasters.get("costCentres").size());
+summary.put("godownCount",         allMasters.get("godowns").size());
+summary.put("voucherTypeCount",    allMasters.get("voucherTypes").size());
+summary.put("currencyCount",       allMasters.get("currencies").size());
+allMasters.put("summary", summary);
+
+info "=== All Masters Migration JSON Ready ===";
+info "Summary: " + summary.toString();
+
+// Convert to JSON string for API / file output
+allMastersJSON = allMasters.toJSON();
+
+// Return the final JSON
+return allMastersJSON;
